@@ -1,0 +1,593 @@
+/* ==================================== */
+/* 1. VARIÁVEIS DE COR E FONTES (:root) */
+/* ==================================== */
+:root {
+  /* Paleta Padaria Mineira */
+  --marrom-escuro: #6F4E37;
+  /* Marrom Café para texto e escuros */
+  --caramelo: #C68642;
+  /* Destaque Principal (Header, Títulos) */
+  --dourado: #FFCC00;
+  /* Destaque Secundário (CTAs, Hover) */
+  --branco: #ffffff;
+  /* Fundo principal */
+  --creme: #5c3307;
+  /* Fundo de seções suaves */
+
+  /* Tipografia */
+  --fonte-principal: 'Segoe UI', sans-serif;
+  --tamanho-titulo: 2.8rem;
+  --tamanho-subtitulo: 2.2rem;
+}
+
+/* ==================================== */
+/* 2. ESTILOS GLOBAIS E UTILIDADES      */
+/* ==================================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte-principal);
+  background-color: var(--branco);
+  color: var(--marrom-escuro);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.section {
+  padding: 5rem 0;
+  /* Espaçamento padrão para todas as seções */
+}
+
+h1,
+h2,
+h3 {
+  color: var(--marrom-escuro);
+  line-height: 1.2;
+}
+
+/* Estilo Básico de Botão (CTA) */
+.btn {
+  background-color: var(--caramelo);
+  color: var(--branco) !important;
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  display: inline-block;
+  transition: background-color 0.3s;
+}
+
+.btn:hover {
+  background-color: var(--dourado);
+  color: var(--marrom-escuro) !important;
+}
+
+/* ==================================== */
+/* 3. HEADER (CABEÇALHO)                */
+/* ==================================== */
+header {
+  background-color: var(--caramelo);
+  /* Fundo Caramelo */
+  padding: 1rem 0;
+}
+
+/* Garante Logo na Esquerda e Menu na Direita */
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Agrupamento da Marca (Logo + Nome) */
+.brand-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.logo {
+  height: 65px;
+  margin-right: 0.75rem;
+}
+
+.brand-name {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--marrom-escuro);
+}
+
+/* Navegação (Menu) */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--marrom-escuro);
+  /* Cor de link Marrom Café */
+  font-weight: bold;
+  padding: 0.5rem 0;
+  transition: color 0.3s ease;
+}
+
+nav a:not(.whatsapp-btn):hover {
+  color: var(--dourado);
+}
+
+/* Botão de Pedidos (CTA Dourado) */
+.whatsapp-btn {
+  background-color: var(--dourado);
+  color: var(--marrom-escuro) !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: 5px;
+  margin-top: -0.25rem;
+}
+
+/* --- Responsividade para o Header (Em telas pequenas) --- */
+@media (max-width: 900px) {
+  header .container {
+    flex-direction: column;
+    /* Empilha logo e nav no mobile */
+  }
+
+  nav {
+    margin-top: 1rem;
+  }
+
+  nav ul {
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+
+/* ==================================== */
+/* 4. HERO (DESTAQUE PRINCIPAL)         */
+/* ==================================== */
+.hero {
+  background-image: url(./imagens/hero.jpg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  text-align: center;
+  padding: 6rem 2rem;
+  border-bottom: 5px solid var(--caramelo);
+}
+
+.hero h1 {
+  font-size: var(--tamanho-titulo);
+  color: var(--marrom-escuro);
+  max-width: 900px;
+  margin: 0 auto 1rem;
+}
+
+.hero p {
+  font-size: 1.3rem;
+  margin: 1.5rem auto 2.5rem;
+  max-width: 900px;
+}
+
+.btn-hero {
+  border-radius: 50px;
+  font-size: 1.1rem;
+  padding: 1rem 2rem;
+}
+
+/* ==================================== */
+/* 5. SEÇÃO DIFERENCIAIS E PROVA SOCIAL */
+/* ==================================== */
+.diferenciais {
+  background-color: var(--branco);
+  /* Fundo branco para contraste */
+  text-align: center;
+  padding: 5rem 0;
+}
+
+.diferenciais h2 {
+  font-size: var(--tamanho-subtitulo);
+  color: var(--marrom-escuro);
+  margin-bottom: 3rem;
+}
+
+/* Estrutura Principal: Imagem + Cards em Duas Colunas */
+.diferenciais-content-wrapper {
+  display: flex;
+  gap: 3rem;
+  align-items: center;
+  /* Centraliza verticalmente a imagem e o grid */
+  text-align: left;
+  /* Alinha o texto interno de volta para a esquerda */
+}
+
+/* Coluna da Esquerda: Imagem */
+.diferenciais-imagem-coluna {
+  flex: 1;
+  max-width: 45%;
+}
+
+.imagem-diferenciais {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Coluna da Direita: Grid de Cards */
+.diferenciais-grid-coluna {
+  flex: 1;
+  max-width: 55%;
+  display: grid;
+  /* Faz os 3 cards ficarem lado a lado (3 colunas) */
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.diferencial-item {
+  background-color: var(--caramelo);
+  /* Fundo creme nos cards */
+  padding: 10px 80px 10px 10px;
+  border-radius: 8px;
+  border-left: 5px solid var(--dourado);
+  /* Toque de cor no lado */
+  transition: transform 0.3s ease;
+  min-width: 30%;
+  color: white;
+}
+
+.diferencial-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 10px rgba(198, 134, 66, 0.2);
+}
+
+.diferencial-item span {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.diferencial-item h3 {
+  color: var(--creme);
+  margin-top: 0;
+  font-size: 25px;
+}
+
+.autor {
+  color: var(--caramelo);
+}
+
+/* --- Ajuste Responsivo para Diferenciais --- */
+@media (min-width: 768px) {
+
+  /* Força os cards a ficarem em 3 colunas em desktop */
+  .diferenciais-grid-coluna {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .diferenciais-content-wrapper {
+    flex-direction: column;
+    /* Empilha a imagem e os cards no mobile */
+    gap: 2rem;
+  }
+
+  .diferenciais-imagem-coluna,
+  .diferenciais-grid-coluna {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  /* Os cards empilham em 1 coluna por padrão no mobile */
+  .diferenciais-grid-coluna {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================================== */
+/* 6. PRODUTOS EM DESTAQUE - REVISADO   */
+/* ==================================== */
+.produtos-destaque {
+  background-color: var(--creme);
+  padding: 5rem 0;
+}
+
+.produtos-destaque h2 {
+  text-align: center;
+  font-size: 60px;
+  color: var(--branco);
+  margin-bottom: 3rem;
+  margin-top: -10px;
+}
+
+/* 1. Estrutura Principal: Imagem/Texto na Esquerda + Cards na Direita */
+.destaque-content-wrapper {
+  display: flex;
+  gap: 3rem;
+  align-items: flex-start;
+}
+
+/* 1.1. Coluna da Esquerda (Imagem e Texto) */
+.destaque-info {
+  flex: 1;
+  max-width: 40%;
+  /* Reduzi a largura da imagem para dar mais espaço aos produtos */
+}
+
+.imagem-destaque {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+}
+
+.chamada-secundaria h3 {
+  color: var(--caramelo);
+  font-size: 1.5rem;
+  margin-top: 0;
+}
+
+.chamada-secundaria p {
+  color: var(--branco);
+}
+
+/* 1.2. Coluna da Direita (Cards e Categorias) */
+.destaque-cards-grid {
+  flex: 1;
+  max-width: 60%;
+  /* Aumentei a largura para caber os cards lado a lado */
+  display: flex;
+  /* Uso flex para alinhar as categorias verticalmente */
+  flex-direction: column;
+  gap: 1.5rem;
+  /* Espaço entre blocos de categoria */
+}
+
+.categoria-titulo {
+  color: var(--caramelo);
+  font-size: 1.5rem;
+  margin: 0.5rem 0;
+  text-align: left;
+  border-bottom: 2px solid var(--dourado);
+  padding-bottom: 0.5rem;
+}
+
+/* Grid dentro de cada Categoria */
+.grid-produtos-categoria {
+  display: grid;
+  /* 2 colunas para caber bem na coluna da direita do layout de desktop */
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+/* Estilo do Card Individual */
+.produto-card {
+  background-color: var(--branco);
+  border: 1px solid var(--caramelo);
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.produto-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(198, 134, 66, 0.2);
+}
+
+.produto-card img {
+  width: 100%;
+  height: 120px;
+  /* Altura menor para caber mais cards */
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+}
+
+.produto-card h4 {
+  /* Novo título do produto */
+  color: var(--marrom-escuro);
+  margin: 0.5rem 0;
+  font-size: 1.1rem;
+}
+
+.produto-card p {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 1rem;
+}
+
+.btn-comprar {
+  background-color: var(--dourado);
+  color: var(--marrom-escuro) !important;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  font-weight: bold;
+  display: inline-block;
+}
+
+/* --- Responsividade para Produtos Destaque (Mobile) --- */
+@media (max-width: 900px) {
+  .destaque-content-wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .destaque-info,
+  .destaque-cards-grid {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  /* Inverte a ordem: Cards em cima, Imagem/Chamada embaixo */
+  .destaque-info {
+    order: 2;
+  }
+
+  .destaque-cards-grid {
+    order: 1;
+  }
+
+  /* No mobile, os cards devem ficar em 2 colunas, se possível */
+  .grid-produtos-categoria {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+}
+
+/* ==================================== */
+/* 7. FOOTER (RODAPÉ) - FINALIZADO      */
+/* ==================================== */
+footer {
+  background-color: var(--caramelo);
+  /* Cor de fundo mais escura para contraste */
+  padding: 3rem 0;
+  /* Aumentei o padding para dar mais espaço */
+  color: var(--creme);
+  /* Cor de texto clara */
+}
+
+footer a {
+  color: var(--creme);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+footer a:hover {
+  color: var(--dourado);
+}
+
+/* Layout de Grid para as 3 Colunas no Footer */
+.footer-grid {
+  display: grid;
+  /* 3 colunas, com a primeira (logo) um pouco maior */
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 3rem;
+  text-align: left;
+}
+
+.footer-coluna h3 {
+  color: var(--dourado);
+  /* Títulos das colunas em Dourado */
+  font-size: 1.2rem;
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+/* Estilo da Logo no Footer */
+.logo-footer {
+  height: 70px;
+  margin-right: 0.5rem;
+}
+
+.brand-name-footer {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--creme);
+}
+
+.copy {
+  font-size: 0.85rem;
+  margin-top: 1rem;
+  color: rgba(245, 245, 220, 0.7);
+  /* Creme transparente */
+}
+
+/* Estilo de Listas e Redes */
+.footer-coluna ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 1.5rem;
+}
+
+.footer-coluna li {
+  margin-bottom: 0.5rem;
+}
+
+.redes-sociais a {
+  margin-right: 1rem;
+  font-weight: bold;
+}
+
+
+/* --- Responsividade do Footer (Mobile) --- */
+@media (max-width: 768px) {
+  .footer-grid {
+    /* As colunas se empilham em 1 coluna no mobile */
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    text-align: center;
+  }
+
+  .footer-coluna.marca {
+    /* Move a marca para o topo */
+    order: -1;
+  }
+
+  .brand-link {
+    /* Centraliza a logo e nome */
+    justify-content: center;
+  }
+}
+
+/* ==================================== */
+/* 8. RESPONSIVIDADE (MOBILE)           */
+/* ==================================== */
+@media (max-width: 900px) {
+
+  /* Header: Quebra o menu em telas menores */
+  header .container {
+    flex-direction: column;
+  }
+
+  nav {
+    margin-top: 1rem;
+  }
+
+  nav ul {
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* Hero e Global */
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+  }
+
+  /* Produtos Destaque: Empilha as colunas */
+  .destaque-content-wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .destaque-info {
+    max-width: 100%;
+    order: 2;
+    /* Coloca a info abaixo dos cards */
+  }
+
+  .destaque-cards-grid {
+    max-width: 100%;
+    order: 1;
+    /* Coloca os cards no topo (Mobile First) */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    /* Faz os cards se ajustarem */
+  }
+}
